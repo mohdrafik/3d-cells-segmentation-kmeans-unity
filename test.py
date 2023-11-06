@@ -6,7 +6,7 @@ app = Flask(__name__)
 def home():
     # return render_template('index.html')
     # return  " <h1>  hello, welcome to the open web flask server  </h1> "
-    data1 = {"factorialofnumber": " hello, welcome to the open web flask server   "}
+    data1 = {"factorialofnumber": " hello, welcome to the open web flask server "}
     return jsonify(data1)
 
 
@@ -20,6 +20,8 @@ def fact(number):
 # number = random.randint(1,10)
 @app.route("/factorial/<int:number>",methods=['GET'])
 def printfact(number):
+# @app.route("/factorial/", methods=['GET'])
+# def printfact(number=random.randint(1,10)):
     res = fact(number)
     def lenfact(n):
         count=1
