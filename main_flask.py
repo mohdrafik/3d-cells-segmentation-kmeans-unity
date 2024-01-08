@@ -1,45 +1,50 @@
-from flask import Flask,jsonify
-import random
+from flask import Flask,jsonify,send_from_directory
+import os
+import time,datetime
+import json 
+
+import data_process
+
 app = Flask(__name__)
 
 @app.route("/")
 def home():
-    # return render_template('index.html')
-    # return  " <h1>  hello, welcome to the open web flask server  </h1> "
-    data1 = {"factorialofnumber": " hello, welcome to the open web flask server "}
-    return jsonify(data1)
+    return   "<h1> welcome to the remote server to process the yeast cell raw detector data files</h1>"
 
 
-def fact(number):
-    if (number == 0 or number==1 ):
-        return 1
-    # elif number == 2:
-    #     return number*(number-1)
-    else:
-        return number*fact(number-1)
-# number = random.randint(1,10)
-@app.route("/factorial/<int:number>",methods=['GET'])
-def printfact(number):
-# @app.route("/factorial/", methods=['GET'])
-# def printfact(number=random.randint(1,10)):
-    res = fact(number)
-    def lenfact(n):
-        count=1
-        while (n/10 > 1):
-            count=count+1
-            n = n/10
-        return count
-        # print("no of digits: ",count)
+@app.route("/process" , methods =['GET'])
+def process():
+   timestamp = time.time()
+   filename = f'data_{str(timestamp).replace(".", "").replace(":", "")}.json'
+   data_process.do_process(filename)
+   return jsonify({'message': f'data processed and File with name> {filename} generated successfully'})
 
-    nodigits = lenfact(res)
-    data = {f"factorialofnumber": res,"length":nodigits}
-    # with open('datafile.json','w') as f:
-    #     json.dump(data,f)
-    return jsonify(data)    
-    # return  f" <h2> factorial of number {number} is : <strong> {res} </strong> </h2>"
-    # return render_template('index.html',res =res,number = number)
+"""
+now time to access another endpoint automatically just after the process if found message:
+then end point which will be fetch data files from the loaction where it is saved.
+"""
 
+@app.route("/getlatest", methods=['GET'])
+def getlatest():
+   shared_path = "E:\\project_flask_unity_test\\processed_datafile"
 
-if __name__=="__main__":
-    # app.run(debug=True)   # flask --app test.py run --debug :this Command we can run from the terminal.
-    app.run(host='0.0.0.0',port=5000)  # Make the server accessible from other systems
+   files = os.listdir(shared_path)
+   print("list of files ---> ",files)
+
+   if not files:
+      return jsonify({'error': 'No files found in the directory!!'})
+   
+   # Get the latest file in the shared directory
+   # print()
+   latest_file = files[-1] 
+   # latest_file = max(files, key=os.path.getctime)
+   # print(os.path.getctime(shared_path))
+   # print(latest_file)
+   return send_from_directory(shared_path, latest_file, as_attachment= True)
+
+   # latest_file = max(os.listdir(shared_path), key=os.path.getctime)
+   # return send_from_directory(shared_path, latest_file, as_attachment=True)
+
+if __name__== "__main__":
+   #  app.run(debug=True)   # flask --app test.py run --debug :this Command we can run from the terminal.
+   app.run(host='0.0.0.0',port=5000)  # Make the server accessible from other systems
