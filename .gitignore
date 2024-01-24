@@ -1,7 +1,7 @@
 garbage.py
 garbage2.py
 tempCodeRunnerFile.py
-/__pycache__
+#/__pycache__
 /templates/datafile.json
 /researchpaperBooks
 garbage3.py
@@ -10,3 +10,4 @@ datatext.txt
 .idea/
 task1.py
 /processed_datafile
+/pythonfile_forFlask
