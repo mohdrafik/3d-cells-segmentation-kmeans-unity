@@ -28,17 +28,18 @@ def getlatest():
    shared_path = "E:\\project_flask_unity_test\\pythonfile_forFlask\\pdata"
 
    files = os.listdir(shared_path)
-   print("list of files ---> ",files)
+   # print("list of files ---> ",files)
 
    if not files:
       return jsonify({'error': 'No files found in the directory!!'})
    
    # Get the latest file in the shared directory
    # print()
-   latest_file = files[-1] 
+   latest_file = files[-2:]   # end_index = -7  # 7th index from the last , now it will 
    # latest_file = max(files, key=os.path.getctime)
    # print(os.path.getctime(shared_path))
-   # print(latest_file)
+   print("\n name of the last files:",latest_file)
+
    return send_from_directory(shared_path, latest_file, as_attachment= True)
 
    # latest_file = max(os.listdir(shared_path), key=os.path.getctime)
