@@ -50,7 +50,11 @@ def do_process(filename):
 
         # <------- Save the every only segment data values in a JSON file ----------------------------------------------
         # filename = filename+str(i)   # this was just for testing. disable it if using with flask web
-        data2save = data.tolist()
+        # data_list = data.tolist()
+        data2save = { 
+            "values": data.tolist()
+
+        }
         # data_path = "E:\\project_flask_unity_test\\processed_datafile"
         data_path = "E:\\project_flask_unity_test\\pythonfile_forFlask\\pdata"
         complete_path = os.path.join(data_path,filename)

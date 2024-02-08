@@ -130,11 +130,11 @@ if __name__=="__main__":
                     arr_dist[i, j, k] = distance
                     arr_sliceZ[i,j,k] =k
 
-        # data[(arr_dist>radious) | (arr_dist<=(radious-1)) ] = 0
+        data[(arr_dist>radious) | (arr_dist<=(radious-1)) ] = 0
         # data[arr_dist>radious ] = 0
-        data[(arr_dist >radious) | (arr_dist > radious-0.7)] = 0
+        # data[(arr_dist >radious) | (arr_dist > radious-0.7)] = 0
         # print("\n after the threshold \t radious \t ",radious,arr_dist)
-        data[arr_sliceZ> (30+count)] = 0
+        # data[arr_sliceZ> (30+count)] = 0
         # plotonion(data,upsize,count)
         if sep_figure_window ==1:
             if count !=1:
