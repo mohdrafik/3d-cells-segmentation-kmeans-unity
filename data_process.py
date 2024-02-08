@@ -25,7 +25,7 @@ def do_process(filename):
     data_forcluster = data_forcluster.flatten().reshape(-1,1)   # flatten() --> convert 3D array to 1D array(row vector) 
     # and reshape(-1,1)  --> Reshapes the 1D array into a 2D array with a single column, 
     k = 8   # Number of clusters (you can adjust this)
-    kmeans = KMeans(n_clusters=k,n_init=50)
+    kmeans = KMeans(n_clusters=k,n_init=12)           # n_init=50 can put this also but slow down as higher iteration value.
     clusters = kmeans.fit_predict(data_forcluster)
     segmented_data = clusters.reshape(tomri.shape)
 
@@ -55,13 +55,16 @@ def do_process(filename):
             "values": data.tolist()
 
         }
+        
+        json_data = json.dumps(data2save)   # serialize the python dictionary to json.
+        
         # data_path = "E:\\project_flask_unity_test\\processed_datafile"
         data_path = "E:\\project_flask_unity_test\\pythonfile_forFlask\\pdata"
         complete_path = os.path.join(data_path,filename)
-        with open(complete_path,'w') as json_file1:
-            # files will be created at the given loaction.
-            json.dump(data2save, json_file1) 
-            print("data processed and written in the file.\n",filename)
+        with open(complete_path,'w') as json_file1:   
+            json_file1.write(json_data)
+            # json.dump(data2save, json_file1) 
+            print("data processed and written in the file successfully.\n",filename)
         filename = 'pdata'  # this is to reset the filename for next loop basic name    
 
 
