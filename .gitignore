@@ -16,5 +16,7 @@ tempCodeRunnerFile.ipynb
 test.py
 process_filematlab.ipynb
 *.pyc
+Chunk.cs
+Array2voxelsnonzeroVal.cs
 
 
