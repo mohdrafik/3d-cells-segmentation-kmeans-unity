@@ -5,6 +5,7 @@ tempCodeRunnerFile.py
 /templates/datafile.json
 /researchpaperBooks
 garbage3.py
+garbage*
 testing1.ipynb
 datatext.txt
 .idea/
@@ -14,5 +15,6 @@ task1.py
 tempCodeRunnerFile.ipynb
 test.py
 process_filematlab.ipynb
+*.pyc
 
 
