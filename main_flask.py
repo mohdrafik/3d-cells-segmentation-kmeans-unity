@@ -35,7 +35,7 @@ def getlatest():
    
    # Get the latest file in the shared directory
    # print()
-   latest_file = files[-2:]   # end_index = -7  # 7th index from the last , now it will 
+   latest_file = files[-1:]   # end_index = -7  # 7th index from the last , now it will 
    # latest_file = max(files, key=os.path.getctime)
    # print(os.path.getctime(shared_path))
    print("\n name of the last files:",latest_file)
