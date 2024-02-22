@@ -18,5 +18,8 @@ process_filematlab.ipynb
 *.pyc
 Chunk.cs
 Array2voxelsnonzeroVal.cs
+/static
+/templates
+datatext.txt
 
 
