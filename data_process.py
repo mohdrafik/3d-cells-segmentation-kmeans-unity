@@ -32,12 +32,8 @@ def do_process(filename):
     clusters = kmeans.fit_predict(data_forcluster)
     segmented_data = clusters.reshape(tomri.shape)
 
-    # # ---------- creating the json file to save the each cluster details like: cluster medical name,max,min value,x,y,z id etc.
-    # mat_data_path = "E:\\project_flask_unity_test\\matdata"
-    # complete_path_cluster_Data_Information = os.path.join(mat_data_path,'cluster_Data_Information.json')
     # with open(complete_path_cluster_Data_Information, 'w') as clustered_json_file:
-    results = []
-
+    results = []    # to save the information and appen din each loop.
 
     for i in range(k):
         print(" i am in loop:\t",i)
@@ -127,7 +123,8 @@ def do_process(filename):
 
             print(f"Data saved to {matfile_name}")
 
-    # ------- Save the segment to a JSON file with indices and values in dictionary format  <--------------------------------------------------------
+
+# ------- Save the segment to a JSON file with indices and values in dictionary format  <--------------------------------------------------------
 
 #     segment_dict = {
 #         'indices': segment_indices.tolist(),
@@ -136,7 +133,8 @@ def do_process(filename):
 #     with open(f'segment_{i + 1}.json', 'w') as json_file:
 #         json.dump(segment_dict, json_file)
             
-# ---------- creating the json file to save the each cluster details like: cluster medical name,max,min value,x,y,z id etc.
+
+# <---------- creating the json file to save the each cluster details like: cluster medical name,max,min value,x,y,z id etc.-------->
     # mat_data_path = "E:\\project_flask_unity_test\\matdata"
     complete_path_cluster_Data_Information = os.path.join(mat_data_path,'cluster_Data_Information.json')
     with open(complete_path_cluster_Data_Information, 'w') as clustered_json_file:
