@@ -22,5 +22,5 @@ Array2voxelsnonzeroVal.cs
 #/templates
 datatext.txt
 /.ipynb_checkpoints
-
+/matdata/*.mat
 
