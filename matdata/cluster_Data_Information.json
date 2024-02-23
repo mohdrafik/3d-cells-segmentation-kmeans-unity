@@ -1,0 +1,76 @@
+{
+    "result": [
+        {
+            "id": 1,
+            "filename": "Tomogramma_BuddingYeastCell.mat",
+            "resolution_x": 201,
+            "resolution_y": 201,
+            "resolution_z": 201,
+            "min_value": 1.334,
+            "max_value": 1.3406924043169541
+        },
+        {
+            "id": 2,
+            "filename": "Tomogramma_BuddingYeastCell.mat",
+            "resolution_x": 201,
+            "resolution_y": 201,
+            "resolution_z": 201,
+            "min_value": 1.3780707606552385,
+            "max_value": 1.388121584660933
+        },
+        {
+            "id": 3,
+            "filename": "Tomogramma_BuddingYeastCell.mat",
+            "resolution_x": 201,
+            "resolution_y": 201,
+            "resolution_z": 201,
+            "min_value": 1.3545117805469542,
+            "max_value": 1.3674653547732754
+        },
+        {
+            "id": 4,
+            "filename": "Tomogramma_BuddingYeastCell.mat",
+            "resolution_x": 201,
+            "resolution_y": 201,
+            "resolution_z": 201,
+            "min_value": 1.3986507645509851,
+            "max_value": 1.417737477241562
+        },
+        {
+            "id": 5,
+            "filename": "Tomogramma_BuddingYeastCell.mat",
+            "resolution_x": 201,
+            "resolution_y": 201,
+            "resolution_z": 201,
+            "min_value": 1.417748114182791,
+            "max_value": 1.457687633726775
+        },
+        {
+            "id": 6,
+            "filename": "Tomogramma_BuddingYeastCell.mat",
+            "resolution_x": 201,
+            "resolution_y": 201,
+            "resolution_z": 201,
+            "min_value": 1.3674660344275555,
+            "max_value": 1.3780700893876876
+        },
+        {
+            "id": 7,
+            "filename": "Tomogramma_BuddingYeastCell.mat",
+            "resolution_x": 201,
+            "resolution_y": 201,
+            "resolution_z": 201,
+            "min_value": 1.3406958294584215,
+            "max_value": 1.3545109150407952
+        },
+        {
+            "id": 8,
+            "filename": "Tomogramma_BuddingYeastCell.mat",
+            "resolution_x": 201,
+            "resolution_y": 201,
+            "resolution_z": 201,
+            "min_value": 1.3881223715319981,
+            "max_value": 1.3986476312058531
+        }
+    ]
+}
