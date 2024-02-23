@@ -33,7 +33,7 @@ def do_process(filename):
     segmented_data = clusters.reshape(tomri.shape)
 
     # with open(complete_path_cluster_Data_Information, 'w') as clustered_json_file:
-    results = []    # to save the information and appen din each loop.
+    results = []    # to save the information and append in each loop.
 
     for i in range(k):
         print(" i am in loop:\t",i)
