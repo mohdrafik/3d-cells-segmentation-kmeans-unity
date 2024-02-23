@@ -153,10 +153,6 @@ if __name__=="__main__":
 
 
 
-
-
-
-
  # <------------------ this is to understand the np.meshgrid() --------------> 
 # import numpy as np
 # # x=range(2)

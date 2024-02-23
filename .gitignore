@@ -19,7 +19,8 @@ process_filematlab.ipynb
 Chunk.cs
 Array2voxelsnonzeroVal.cs
 /static
-/templates
+#/templates
 datatext.txt
+/.ipynb_checkpoints
 
 
