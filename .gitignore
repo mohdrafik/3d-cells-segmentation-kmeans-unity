@@ -23,4 +23,5 @@ Array2voxelsnonzeroVal.cs
 datatext.txt
 /.ipynb_checkpoints
 matdata/*.mat
+/.venv
 
