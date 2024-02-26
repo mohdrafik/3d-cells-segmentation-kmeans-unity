@@ -15,8 +15,9 @@ from scipy.io import savemat
 
 def do_process(filename):  
     #  this argument "filename" is given from the flask-python script, to save with the given name and current timestamp in the unity sytem and visualize.
-    pathoFMatfile = input("enter the mat source file path:") 
+    # pathoFMatfile = input("enter the mat source file path:") 
     path = 'C:\\Users\\mrafik\\Desktop\\yeastcell\\yeastcell_rafik\\' # replace the path accordingly.
+    # path = 'C:\\Users\\mrafik\\Desktop\\yeastcell\\yeastcell_rafik\\' # replace the path accordingly.
     sourceFileRawData_Name = 'Tomogramma_BuddingYeastCell.mat'
     dataMat = sio.loadmat(path+sourceFileRawData_Name)
     print(dataMat.keys())    # dataMata is dictionary and  # print(dataMat.values()) 
