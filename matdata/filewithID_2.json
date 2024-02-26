@@ -1,0 +1,9 @@
+{
+    "id": 2,
+    "filename": "Tomogramma_BuddingYeastCell",
+    "resolution_x": 201,
+    "resolution_y": 201,
+    "resolution_z": 201,
+    "min_value": 1.335,
+    "max_value": 1.42
+}
