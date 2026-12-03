@@ -1,5 +1,8 @@
 """
-Make a rotating 3D GIF of the raw input tomogram, before any clustering.
+Plot the raw input tomogram as a rotating 3D GIF, before any clustering.
+
+The data is plotted as it is: all voxels are drawn, with the same opacity and
+one colour scale from the lowest to the highest value.
 
 run:  python make_input_gif.py
 """
@@ -14,36 +17,47 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 INPUT_FILE = PROJECT_ROOT / "data" / "input" / "Tomogramma_BuddingYeastCell.mat"
 OUTPUT_FILE = PROJECT_ROOT / "docs" / "images" / "raw-input.gif"
 
-SCALE = 3          # output pixels per voxel
+OPACITY = 0.01     # of every voxel
 STEP_DEGREES = 10  # rotation between two frames
+TILT_DEGREES = 30  # look at the volume slightly from above
+DEPTH_STEP = 2     # voxels between two samples along the viewing direction
+
+LOW_COLOR = np.array([206, 204, 204])   # lowest value in the data
+HIGH_COLOR = np.array([90, 0, 0])       # highest value in the data
 
 
-def crop_around_cell(volume, margin=6):
-    """Cut the volume to the cell, leaving enough room for it to rotate."""
-    cell = np.argwhere(volume > 0)
-    centre = (cell.min(axis=0) + cell.max(axis=0)) // 2
-    half = (cell.max(axis=0) - cell.min(axis=0)) // 2 + margin
-    half[0] = half[2] = int(np.hypot(half[0], half[2]))
-    padded = np.pad(volume, [(h, h) for h in half])
-    return padded[tuple(slice(c, c + 2 * h) for c, h in zip(centre, half))]
+def view_matrix(angle):
+    """Rows are the vertical, horizontal and viewing directions."""
+    a, t = np.radians([angle, TILT_DEGREES])
+    turn = np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])
+    tilt = np.array([[np.cos(t), 0, -np.sin(t)], [0, 1, 0], [np.sin(t), 0, np.cos(t)]])
+    return tilt @ turn
+
+
+def plot(tomri, angle):
+    size = int(np.ceil(max(tomri.shape) * np.sqrt(3)))
+    shape = (size, size, size // DEPTH_STEP)
+    axes = view_matrix(angle).T * [1, 1, DEPTH_STEP]
+    offset = (np.array(tomri.shape) - 1) / 2 - axes @ ((np.array(shape) - 1) / 2)
+    values = ndimage.affine_transform(tomri, axes, offset, shape, order=1, cval=np.nan)
+
+    low, high = tomri.min(), tomri.max()
+    drawn = ~np.isnan(values)
+    level = np.where(drawn, (values - low) / (high - low), 0)
+
+    # Blend the voxels from front to back.
+    opacity = 1 - (1 - OPACITY) ** DEPTH_STEP
+    passed = (1 - opacity) ** np.cumsum(drawn, axis=2)
+    weight = np.where(drawn, passed / (1 - opacity) * opacity, 0)
+    total = weight.sum(axis=2)[..., None]
+    high_part = (weight * level).sum(axis=2)[..., None]
+    frame = LOW_COLOR * (total - high_part) + HIGH_COLOR * high_part + 255 * (1 - total)
+    return Image.fromarray(frame.clip(0, 255).round().astype(np.uint8))
 
 
 def main():
-    tomri = sio.loadmat(INPUT_FILE)["Tom_RI"]
-    volume = crop_around_cell(tomri - tomri.min())  # background becomes 0
-
-    frames = []
-    for angle in range(0, 360, STEP_DEGREES):
-        rotated = ndimage.rotate(volume, angle, axes=(0, 2), reshape=False, order=1)
-        frames.append(rotated.sum(axis=2).T)        # look through the whole cell
-
-    brightest = max(frame.max() for frame in frames)
-    images = []
-    for frame in frames:
-        pixels = (255 * np.clip(frame / brightest, 0, 1) ** 0.8).astype(np.uint8)
-        image = Image.fromarray(pixels)
-        images.append(image.resize((image.width * SCALE, image.height * SCALE), Image.BICUBIC))
-
+    tomri = sio.loadmat(INPUT_FILE)["Tom_RI"].transpose(1, 0, 2)  # lay the cell on its side
+    images = [plot(tomri, angle).quantize(64, dither=Image.Dither.NONE) for angle in range(0, 360, STEP_DEGREES)]
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     images[0].save(OUTPUT_FILE, save_all=True, append_images=images[1:], duration=100, loop=0, optimize=True)
     print("saved", OUTPUT_FILE.relative_to(PROJECT_ROOT))

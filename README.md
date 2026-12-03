@@ -21,9 +21,9 @@ flowchart LR
     D -- JSON and MAT files --> E
 ```
 
-The input is a 3D refractive-index tomogram of one budding yeast cell (201 × 201 × 201 voxels). The inner structures are there, but they are embedded in the cell and hard to separate by eye:
+The input is a 3D refractive-index tomogram of one budding yeast cell (201 × 201 × 201 voxels). The background voxels have values too, so the raw data fills a whole cube, with the cell embedded inside and its inner structures unclear:
 
-![Rotating view of the raw tomogram, where the cell looks like a cloudy grey shape with faint structures inside](docs/images/raw-input.gif)
+![Rotating view of the raw tomogram: a solid grey cube with the yeast cell faintly visible inside](docs/images/raw-input.gif)
 
 ## Results
 
