@@ -11,7 +11,7 @@ PROCESSED_DATA_PATH = PROJECT_ROOT / "data" / "processed"
 
 @app.route("/")
 def home():
-   #  return   "<div> <h1> welcome to the remote server to process the yeast cell raw data files and sending the processed files to client(UNITY) !!! Please click on this button to access details code</h1> <button style='text-align:center;background-color: #007bff; color: #ffffont-size: 12px; border: none; padding: 10px 20px;cursor: pointer; '><a href='https://github.com/mohdrafik/3d-cell-segmentation-kmeans-unity'>Click</a></button></div>"
+   #  return   "<div> <h1> welcome to the remote server to process the yeast cell raw data files and sending the processed files to client(UNITY) !!! Please click on this button to access details code</h1> <button style='text-align:center;background-color: #007bff; color: #ffffont-size: 12px; border: none; padding: 10px 20px;cursor: pointer; '><a href='https://github.com/mohdrafik/3d-cells-segmentation-kmeans-unity'>Click</a></button></div>"
    return  render_template('index.html')
 """## ---------------> this app process is commented, these code of lines are working to cluster the yeast data and creating the clustered files in .json format.
 # as of now we don't need this. so we are commentin these end point (@app.route("/process" , methods =['GET'])) and functions(def process(): and thsi function defined under the file: data_process.py) defined under it. 
