@@ -53,7 +53,7 @@ def plotonion(data, nsize, count, sep_figure_window,ax):
             ax = fig.add_subplot(111, projection='3d')
 
         # Scatter plot with the specified colors
-        ax.scatter(x, y, z, c=colors, s=1,alpha =alphavalue)
+        ax.scatter(x, y, z, c=colors, s=1,alpha = alphavalue)
         # ax.scatter(x, y, z, c=cz, s=1,alpha =alphavalue)
         ax.set_facecolor('lightgrey')
 

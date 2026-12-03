@@ -1,4 +1,5 @@
-""" in the final save this file by the name data_process.py --> as it will be imported in the main_flask.py in server.
+"""
+in the final save this file by the name data_process.py --> as it will be imported in the main_flask.py in server.
 """
 import numpy as np
 import pandas as pd
@@ -6,9 +7,11 @@ import scipy.io as sio
 from sklearn.cluster import KMeans
 import plotly.graph_objects as go
 import json
-import os
+from pathlib import Path
 import time,datetime
 from scipy.io import savemat
+
+PROJECT_ROOT = Path(__file__).resolve().parent
 
 # from interactive_plot3d import plot3d_yeastSegmentdata
 # filename = 'data23'   # this was just for testing. disable it if using with flask web
@@ -16,10 +19,9 @@ from scipy.io import savemat
 def do_process(filename):  
     #  this argument "filename" is given from the flask-python script, to save with the given name and current timestamp in the unity sytem and visualize.
     # pathoFMatfile = input("enter the mat source file path:") 
-    path = 'C:\\Users\\mrafik\\Desktop\\yeastcell\\yeastcell_rafik\\' # replace the path accordingly.
-    # path = 'C:\\Users\\mrafik\\Desktop\\yeastcell\\yeastcell_rafik\\' # replace the path accordingly.
+    path = PROJECT_ROOT / "data" / "input"
     sourceFileRawData_Name = 'Tomogramma_BuddingYeastCell.mat'
-    dataMat = sio.loadmat(path+sourceFileRawData_Name)
+    dataMat = sio.loadmat(path / sourceFileRawData_Name)
     print(dataMat.keys())    # dataMata is dictionary and  # print(dataMat.values()) 
     tomri = dataMat["Tom_RI"]
     # print("data type of tomri = ",tomri.dtype,", dimension of tomri = :", tomri.ndim,",  data type of tom = ",tomri.shape)
@@ -91,9 +93,9 @@ def do_process(filename):
         
         json_data = json.dumps(data2save)   # serialize the python dictionary to json.
         
-        # data_path = "E:\\project_flask_unity_test\\processed_datafile"
-        data_path = "E:\\project_flask_unity_test\\pythonfile_forFlask\\pdata"
-        complete_path = os.path.join(data_path,filename)
+        data_path = PROJECT_ROOT / "data" / "processed"
+        data_path.mkdir(parents=True, exist_ok=True)
+        complete_path = data_path / filename
         with open(complete_path,'w') as json_file1:   
             json_file1.write(json_data)
             # json.dump(data2save, json_file1) 
@@ -101,12 +103,11 @@ def do_process(filename):
         filename = 'pdata'  # this is to reset the filename for next loop basic name    
 
 # <------------- saving the data in .mat format ----------------------------------------------->
-        mat_data_path = "E:\\project_flask_unity_test\\matdata"
-        # mat_data_path = "E:\\project_flask_unity_test\\matdata"
+        mat_data_path = PROJECT_ROOT / "matdata"
         if i == 0:
-            # mat_data_path = "E:\\project_flask_unity_test\\matdata"
+
             name_descrptionJson_File = "file_information.json"
-            name_descrptionJsonFile_path = os.path.join(mat_data_path,name_descrptionJson_File)
+            name_descrptionJsonFile_path = mat_data_path / name_descrptionJson_File
             with open(name_descrptionJsonFile_path,'r') as file_des_obj:
                 data_ofname_descrptionJson_File = json.load(file_des_obj)
             index_list_matfiles = [ii for ii in range(len(data_ofname_descrptionJson_File['result']))]
@@ -115,10 +116,10 @@ def do_process(filename):
                 list_matfiles.append(data_ofname_descrptionJson_File['result'][ii]['filename'])
             print("list of file name taken from json file: -->",list_matfiles,"len of same:",len(list_matfiles))    
         if i < len(list_matfiles):
-            print(f" i am writing adata in .mat files for: {i} ")
+            print(f" i am writing the data in .mat files for: {i} ")
             mat_filenameid = list_matfiles[i]
             matfile_name = f'{mat_filenameid}.mat'
-            complete_mat_data_path = os.path.join(mat_data_path,matfile_name)
+            complete_mat_data_path = mat_data_path / matfile_name
             # Save the NumPy array to the .mat file
             savemat(complete_mat_data_path, {mat_filenameid: data})
 
@@ -136,8 +137,7 @@ def do_process(filename):
             
 
 # <---------- creating the json file to save the each cluster details like: cluster medical name,max,min value,x,y,z id etc.-------->
-    # mat_data_path = "E:\\project_flask_unity_test\\matdata"
-    complete_path_cluster_Data_Information = os.path.join(mat_data_path,'cluster_Data_Information.json')
+    complete_path_cluster_Data_Information = mat_data_path / 'cluster_Data_Information.json'
     with open(complete_path_cluster_Data_Information, 'w') as clustered_json_file:
         clustered_informationData = {"result": results }
         json.dump(clustered_informationData,clustered_json_file,indent=4)

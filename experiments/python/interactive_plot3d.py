@@ -3,9 +3,11 @@ import numpy as np
 import matplotlib.pyplot as plt  # enable when need to save the 3d plots
 import plotly.graph_objects as go
 from mpl_toolkits.mplot3d import Axes3D
-from plot_3donion import plotonion
+# from plot_3donion import plotonion
 
-# import plotly.io as pio  # enable when need to save the 3d plots
+import plotly.io as pio  # enable when`` need to save the 3d plots
+
+
 def plot3d_yeastSegmentdata(data,saved_plt_filename):
     print(" ------- please wait --plotting --------")
     array_3d = data  #  have 3D numpy array with shape (201, 201, 201)
@@ -70,14 +72,14 @@ def plot3d_yeastSegmentdata(data,saved_plt_filename):
     center=dict(x=0, y=0, z=0),
     eye=dict(x=6.5, y=1.5, z=1.5)
     ))
-# # these lines for the plot saving and filename as given in the argument of the plot function. want 
-# #  want to see the plot then uncomment the back
-# #     filename1 = plot_savefilename+'.png'
-# #     print(filename1)
-# # #   plt.tight_layout()
-# #     pio.write_image(fig,filename1,format='png', width=600, height=400,scale=5)
-# # #     plt.savefig(filename1, dpi=400, bbox_inches='tight')
-# #     # Show the interactive plot
+# these lines for the plot saving and filename as given in the argument of the plot function. want 
+#  want to see the plot then uncomment the back
+    filename1 = saved_plt_filename+'.png'
+    print(filename1)
+#   plt.tight_layout()
+    pio.write_image(fig,filename1,format='png', width=600, height=400,scale=5)
+    plt.savefig(filename1, dpi=400, bbox_inches='tight')
+    # Show the interactive plot
     fig.show()
 
 if __name__=="__main__":
@@ -128,7 +130,7 @@ if __name__=="__main__":
                     coord = np.array([i, j, k])
                     distance = euclidain_dist(coord, center)
                     arr_dist[i, j, k] = distance
-                    arr_sliceZ[i,j,k] =k
+                    arr_sliceZ[i,j,k] = k
 
         data[(arr_dist>radious) | (arr_dist<=(radious-1)) ] = 0
         # data[arr_dist>radious ] = 0
@@ -148,9 +150,6 @@ if __name__=="__main__":
     plt.show()
         # plot3d_yeastSegmentdata(data,filenamedata)
     
-
-
-
 
 
  # <------------------ this is to understand the np.meshgrid() --------------> 

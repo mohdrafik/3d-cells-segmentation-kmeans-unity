@@ -25,3 +25,40 @@ datatext.txt
 matdata/*.mat
 /.venv
 
+# Local tomograms and generated results
+*.mat
+*.gif
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.mp4
+*.avi
+/data/input/
+/data/processed/
+/results/
+
+# Keep only the small documentation illustrations
+*.png
+!docs/
+!docs/images/
+!docs/images/workflow.png
+!docs/images/cluster-histogram.png
+
+# Notebook checkpoints and local scratch notebooks
+**/.ipynb_checkpoints/
+**/testing1.ipynb
+!notebooks/process_filematlab.ipynb
+
+# README images
+!docs/images/raw-input.gif
+!docs/images/segmentation-result.png
+
+# Third-party papers, IDE state and local-only scripts
+/docs/researchpaperBooks/
+.vs/
+/matdata/filewithID
+/experiments/python/legacy_unity_server.py
+/experiments/python/extract_structure.py
