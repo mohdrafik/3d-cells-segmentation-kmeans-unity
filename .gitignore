@@ -62,3 +62,4 @@ matdata/*.mat
 /matdata/filewithID
 /experiments/python/legacy_unity_server.py
 /experiments/python/extract_structure.py
+clean_venv.sh
